@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GLG — экосистема Telegram-ботов</title>
+  <meta name="description" content="GLG — цифровая платформа Telegram-ботов для логистики и подбора подрядчиков в ЕС. Быстрый старт, заявки, интеграции.">
+  <meta name="keywords" content="GLG, логистика, Telegram бот, подрядчики, Hedera, Web3, автоматизация, перевозки, EU">
+  <meta property="og:title" content="GLG — экосистема Telegram-ботов">
+  <meta property="og:description" content="Экосистема бот-сервисов для бизнеса. Первая вертикаль — логистика и подрядчики.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="og-image.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='58' font-size='52' text-anchor='middle' fill='white' font-family='Arial,Helvetica,sans-serif'>GLG</text></svg>">
+  <style>
+    :root { --bg:#0b0f14; --card:#111826; --ink:#e8eef6; --muted:#a8b1c1; --acc:#4ade80; --line:#283246; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    a { color: var(--acc); text-decoration: none; }
+    header { position:sticky; top:0; backdrop-filter:saturate(120%) blur(10px); background: rgba(11,15,20,0.6); border-bottom:1px solid var(--line); z-index: 50; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:0.4px; }
+    .brand-badge { width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg,#111826, #1f2b3f); display:grid; place-items:center; border:1px solid var(--line); }
+    .brand-badge span { font-size:14px; color:var(--acc); }
+    .menu { display:flex; gap:20px; font-size:14px; }
+    .cta { display:inline-block; padding:10px 16px; border:1px solid var(--line); border-radius:10px; background:linear-gradient(135deg,#142032,#0e1624); }
+    .cta.primary { border-color: transparent; background: linear-gradient(135deg,#1b4630,#163a28); box-shadow: 0 8px 24px rgba(74,222,128,0.15); }
+    .hero { padding: 72px 0 32px; display:grid; gap:32px; border-bottom:1px solid var(--line); background:
+      radial-gradient(600px 300px at 80% -20%, rgba(74,222,128,0.12), transparent 70%),
+      radial-gradient(600px 300px at 20% -20%, rgba(78,115,255,0.12), transparent 70%);
+    }
+    .hero h1 { font-size: clamp(28px, 4vw, 52px); line-height:1.05; margin:0; letter-spacing:-0.02em; }
+    .hero p.big { font-size: clamp(16px, 2vw, 20px); color: var(--muted); margin:0; }
+    .hero-cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .grid { display:grid; gap:20px; grid-template-columns: repeat(12, 1fr); }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); border:1px solid var(--line); border-radius:16px; padding:20px; }
+    .card h3 { margin:0 0 8px; font-size:18px; }
+    .card p { margin:0; color: var(--muted); font-size:14px; }
+    .pill { display:inline-block; font-size:12px; padding:6px 10px; border:1px solid var(--line); border-radius:999px; color:var(--muted); }
+    .section { padding: 40px 0; border-bottom:1px solid var(--line); }
+    .section h2 { font-size: clamp(22px, 3vw, 32px); margin:0 0 18px; }
+    .list { display:grid; gap:12px; }
+    .list li { list-style: none; padding-left: 0; color: var(--muted); }
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+    @media (max-width:900px){ .col-4,.col-6,.col-8{ grid-column: span 12; } }
+    .badge { font-size:11px; padding:4px 8px; background:#0e1624; border:1px solid var(--line); border-radius:8px; color: var(--muted); }
+    .kpis { display:flex; gap:24px; flex-wrap: wrap; }
+    .kpi { min-width: 160px; padding:14px 16px; border:1px dashed var(--line); border-radius:12px; }
+    .kpi b { font-size:18px; display:block; }
+    .muted { color: var(--muted); }
+    .faq details { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+    .faq summary { cursor:pointer; font-weight:600; }
+    footer { padding:24px 0 60px; color: var(--muted); }
+    .note { font-size:12px; color: var(--muted); }
+    .tagbar { display:flex; gap:8px; flex-wrap:wrap; }
+    input, textarea { width:100%; padding:12px; border-radius:10px; border:1px solid var(--line); background:#0e1624; color:var(--ink); }
+    button { cursor:pointer; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "GLG",
+    "url": "",
+    "logo": "",
+    "description": "Экосистема Telegram-ботов для логистики и смежных отраслей.",
+    "sameAs": []
+  }
+  </script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="brand-badge"><span>G</span></div>
+      <div>GLG <span class="badge">beta</span></div>
+    </div>
+    <nav class="menu">
+      <a href="#about">О проекте</a>
+      <a href="#bots">Боты</a>
+      <a href="#how">Как это работает</a>
+      <a href="#contact" class="cta">Оставить заявку</a>
+      <a href="https://t.me/YOUR_BOT_LINK" class="cta primary">Запустить бота</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <span class="pill">Запуск MVP • Обновлено: 2025-08-12 14:56</span>
+    <h1>GLG — экосистема Telegram-ботов для бизнеса</h1>
+    <p class="big">Быстрый старт без сложных интеграций: заявки, подбор подрядчиков, логистика. В будущем — смарт‑контракты и Hedera.</p>
+    <div class="hero-cta">
+      <a class="cta primary" href="https://t.me/YOUR_BOT_LINK">Запустить бота</a>
+      <a class="cta" href="#contact">Стать партнёром</a>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>24 ч</b><span class="muted">на запуск лендинга</span></div>
+      <div class="kpi"><b>MVP‑подход</b><span class="muted">только нужные функции</span></div>
+      <div class="kpi"><b>Telegram‑first</b><span class="muted">минимальный порог входа</span></div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap section">
+    <h2>Что такое GLG</h2>
+    <div class="grid">
+      <div class="col-8">
+        <div class="card">
+          <h3>Платформа</h3>
+          <p>GLG — это набор специализированных Telegram‑ботов, объединённых единой логикой. Первая вертикаль — логистика и подрядчики внутри ЕС. Далее — отраслевые боты по спросу.</p>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="card">
+          <h3>Для кого</h3>
+          <p>Грузоотправители, перевозчики, логистические компании, а также SMB‑компании, которым нужен быстрый подбор подрядчиков.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bots" class="wrap section">
+    <h2>Боты GLG (первая волна)</h2>
+    <div class="grid">
+      <div class="col-4">
+        <div class="card">
+          <h3>GLG Subcontract Bot</h3>
+          <p>Маркетплейс подрядчиков: публикация задач, быстрый отклик, чат, медиаторы. Фокус: ЕС.</p>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="card">
+          <h3>GLG Logistics Bot</h3>
+          <p>Заявки на перевозки, статус грузов, связь склад‑водитель. Оплата — традиционная, токены позже.</p>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="card">
+          <h3>GLG Med Bot (MVP)</h3>
+          <p>Напоминания о приёме лекарств + запись к врачу‑партнёру. Юридическая база и расширения — поэтапно.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tagbar">
+      <span class="badge">MVP</span><span class="badge">EU‑market</span><span class="badge">Telegram‑first</span>
+    </div>
+  </section>
+
+  <section id="how" class="wrap section">
+    <h2>Как это работает</h2>
+    <div class="grid">
+      <div class="col-6">
+        <ol class="list">
+          <li><b>Заявка в боте</b> — заказчик/перевозчик создаёт карточку задачи.</li>
+          <li><b>Подбор</b> — фильтрация по критериям, отклики, быстрые переговоры.</li>
+          <li><b>Сделка</b> — фиксация условий, обмен документами (фото/сканы).</li>
+          <li><b>Закрытие</b> — подтверждение выполнения, рейтинг, отзывы.</li>
+        </ol>
+      </div>
+      <div class="col-6">
+        <div class="card">
+          <h3>Дорожная карта</h3>
+          <p class="muted">Этап 1: трафик и заявки. Этап 2: кабинеты и простая аналитика. Этап 3: Hedera/смарт‑контракты и токен‑механики (после комплаенса).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Почему GLG</h2>
+    <div class="grid">
+      <div class="col-4"><div class="card"><h3>Быстрый старт</h3><p>Запуск без долгих интеграций: Telegram как основной фронт.</p></div></div>
+      <div class="col-4"><div class="card"><h3>Фокус на EU</h3><p>Процессы и комплаенс учитывают специфику Европы.</p></div></div>
+      <div class="col-4"><div class="card"><h3>Масштабируемость</h3><p>Добавляем отрасли по спросу. API и модули.</p></div></div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap section">
+    <h2>Оставить заявку</h2>
+    <p class="muted">Заполните форму — мы вернёмся с демо и предложением.</p>
+    <form onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами.');">
+      <input type="text" name="name" placeholder="Ваше имя" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="text" name="company" placeholder="Компания / роль">
+      <textarea name="message" rows="4" placeholder="Коротко о задаче"></textarea>
+      <button class="cta primary" type="submit">Отправить</button>
+      <p class="note">Нажимая «Отправить», вы соглашаетесь с обработкой данных. Добавьте ссылку на вашу политику конфиденциальности после публикации.</p>
+    </form>
+  </section>
+
+  <section class="wrap section faq">
+    <h2>FAQ</h2>
+    <div class="grid">
+      <div class="col-6">
+        <details><summary>Есть ли интеграция с блокчейном уже сейчас?</summary>
+          <p class="muted">Пока нет. Интеграция с Hedera и токен‑механики запланированы после юридической и технической подготовки.</p>
+        </details>
+      </div>
+      <div class="col-6">
+        <details><summary>Нужен ли сайт, если всё в Telegram?</summary>
+          <p class="muted">Лендинг нужен для SEO, партнёров и рекламы. Он концентрирует трафик и объясняет ценность.</p>
+        </details>
+      </div>
+      <div class="col-6">
+        <details><summary>Сколько стоит подключение?</summary>
+          <p class="muted">Прайс зависит от направления и объёма. Для пилотов возможны спецусловия. Оставьте заявку.</p>
+        </details>
+      </div>
+      <div class="col-6">
+        <details><summary>Можно ли подключить мой бизнес?</summary>
+          <p class="muted">Да. Начните с Telegram‑бота. Для интеграций запланированы API/веб‑хуки.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="muted">© 2025 GLG. Все права защищены.</div>
+    <div class="note">Сделано по методологии MVP. Этот сайт — быстрозапускаемый лендинг. Добавьте свой домен и политику конфиденциальности.</div>
+  </div>
+</footer>
+</body>
+</html>
